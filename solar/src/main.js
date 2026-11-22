@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import earthtexture from "./components/earth-clouds-map-4k.jpg";
 import stars from './components/8k_stars.jpg';
 import sun from './components/8k_sun.jpg';
+import mars from './components/8k_mars.jpg';
 // import { texture } from 'three/src/nodes/accessors/TextureNode.js';
 
 // ========================================================================== //
@@ -31,6 +32,12 @@ const loader = new THREE.TextureLoader();
 
 const geometry1 = new THREE.SphereGeometry(2, 32, 32);
 const geometry2 = new THREE.SphereGeometry(2, 32, 32);
+const geometry3 = new THREE.SphereGeometry(2, 32, 32);
+
+const earthMap = loader.load(earthtexture);
+const sunMap = loader.load(sun);
+const starMap = loader.load(stars)
+const marsMap = loader.load(mars)
 
 const material1 = new THREE.MeshStandardMaterial({
     map: loader.load(earthtexture),
@@ -38,22 +45,25 @@ const material1 = new THREE.MeshStandardMaterial({
 const material2 = new THREE.MeshStandardMaterial({
     map: loader.load(sun)
 })
+const material3 = new THREE.MeshStandardMaterial({
+    map: loader.load(mars)
+})
 
 const sphere1 = new THREE.Mesh(geometry1, material1);
 const sphere2 = new THREE.Mesh(geometry2, material2);
+const sphere3 = new THREE.Mesh(geometry3, material3);
 
 sphere1.position.x = -5;
 sphere2.position.x = 35;
+sphere3.position.x = 100;
 
 scene.add(sphere1);
 scene.add(sphere2);
+scene.add(sphere3);
 
 sphere1.scale.set(2, 2, 2);
 sphere2.scale.set(7, 7, 7);
-
-const earthMap = loader.load(earthtexture);
-const sunMap = loader.load(sun);
-const starMap = loader.load(stars)
+sphere3.scale.set(1, 1, 1);
 
 earthMap.wrapS = THREE.RepeatWrapping;
 earthMap.wrapT = THREE.RepeatWrapping;
@@ -61,6 +71,8 @@ starMap.wrapS = THREE.RepeatWrapping;
 starMap.wrapT = THREE.RepeatWrapping;
 sunMap.wrapS = THREE.RepeatWrapping;
 sunMap.wrapT = THREE.RepeatWrapping;
+marsMap.wrapS = THREE.RepeatWrapping;
+marsMap.wrapT = THREE.RepeatWrapping;
 
 
 
@@ -84,10 +96,12 @@ function animate() {
 
     sphere1.rotation.y += 0.0001;
     sphere2.rotation.y += 0.0001;
+    sphere3.rotation.y += 0.0001;
 
     earthMap.offset.x += 0.005;
     sunMap.offset.x += 0.02;
     starMap.offset.x += 0.02;
+    marsMap.offset.x += 0.02;
 
     controls.update();
 
