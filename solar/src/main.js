@@ -6,6 +6,7 @@ import stars from './components/8k_stars.jpg';
 import sun from './components/8k_sun.jpg';
 import mars from './components/8k_mars.jpg';
 import jupiter from './components/8k_jupiter.jpg';
+import saturn from './components/8k_saturn.jpg';
 // import { texture } from 'three/src/nodes/accessors/TextureNode.js';
 
 // ========================================================================== //
@@ -35,12 +36,14 @@ const geometry1 = new THREE.SphereGeometry(2, 32, 32);
 const geometry2 = new THREE.SphereGeometry(2, 32, 32);
 const geometry3 = new THREE.SphereGeometry(2, 32, 32);
 const geometry4 = new THREE.SphereGeometry(2, 32, 32);
+const geometry5 = new THREE.SphereGeometry(2, 32, 32);
 
 const earthMap = loader.load(earthtexture);
 const sunMap = loader.load(sun);
 const starMap = loader.load(stars);
 const marsMap = loader.load(mars);
 const jupiterMap = loader.load(jupiter);
+const saturnMap = loader.load(saturn)
 
 const material1 = new THREE.MeshStandardMaterial({
     map: loader.load(earthtexture),
@@ -56,25 +59,33 @@ const material4 = new THREE.MeshStandardMaterial({
     map: loader.load(jupiter)
 })
 
+const material5 = new THREE.MeshStandardMaterial({
+    map: loader.load(saturn)
+})
+
 const sphere1 = new THREE.Mesh(geometry1, material1);
 const sphere2 = new THREE.Mesh(geometry2, material2);
 const sphere3 = new THREE.Mesh(geometry3, material3);
 const sphere4 = new THREE.Mesh(geometry4, material4);
+const sphere5 = new THREE.Mesh(geometry5, material5);
 
 sphere1.position.x = -5;
 sphere2.position.x = 35;
 sphere3.position.x = 100;
 sphere4.position.x = 200;
+sphere5.position.x = 300;
 
 scene.add(sphere1);
 scene.add(sphere2);
 scene.add(sphere3);
 scene.add(sphere4);
+scene.add(sphere5);
 
 sphere1.scale.set(4, 4, 4);
 sphere2.scale.set(10, 10, 10);
 sphere3.scale.set(2, 2, 2);
 sphere4.scale.set(5, 5, 5);
+sphere4.scale.set(3, 3, 3);
 
 earthMap.wrapS = THREE.RepeatWrapping;
 earthMap.wrapT = THREE.RepeatWrapping;
@@ -86,6 +97,8 @@ marsMap.wrapS = THREE.RepeatWrapping;
 marsMap.wrapT = THREE.RepeatWrapping;
 jupiterMap.wrapS = THREE.RepeatWrapping;
 jupiterMap.wrapT = THREE.RepeatWrapping;
+saturnMap.wrapS = THREE.RepeatWrapping;
+saturnMap.wrapT = THREE.RepeatWrapping;
 
 
 
@@ -116,6 +129,7 @@ function animate() {
     starMap.offset.x += 0.02;
     marsMap.offset.x += 0.02;
     jupiterMap.offset.x += 0.02;
+    saturnMap.offset.x += 0.02;
 
     controls.update();
 
@@ -130,6 +144,27 @@ const light = new THREE.AmbientLight(0xffffff, 2);
 // light.position.set(5, 5, 5);
 
 scene.add(light);
+
+
+
+
+
+
+// Saturn Rings 
+
+
+const ringgeometry = new THREE.RingGeometry(2.5, 4.5, 64);
+
+const ringmaterial = new THREE.MeshStandardMaterial({
+    color: 0xc2a77d,
+    side: THREE.DoubleSide
+});
+
+const saturnrings = new THREE.Mesh(ringgeometry, ringmaterial);
+
+saturnrings.rotation.x = Math.PI / 2;
+
+sphere5.add(saturnrings);
 
 
 // ========================================================================== //
