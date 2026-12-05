@@ -23,7 +23,8 @@ const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
-camera.position.z = 8;
+camera.position.set(0, 15, 55);
+camera.lookAt(15, 0, 0);
 
 
 // ========================================================================== //
@@ -69,11 +70,20 @@ const sphere3 = new THREE.Mesh(geometry3, material3);
 const sphere4 = new THREE.Mesh(geometry4, material4);
 const sphere5 = new THREE.Mesh(geometry5, material5);
 
-sphere1.position.x = -5;
-sphere2.position.x = 35;
-sphere3.position.x = 100;
-sphere4.position.x = 200;
-sphere5.position.x = 300;
+// Sun
+sphere2.position.set(0, 0, 0);
+
+// Earth
+sphere1.position.set(12, 0, 0);
+
+// Mars
+sphere3.position.set(18, 0, 0);
+
+// Jupiter
+sphere4.position.set(28, 0, 0);
+
+// Saturn
+sphere5.position.set(40, 0, 0);;
 
 scene.add(sphere1);
 scene.add(sphere2);
@@ -81,11 +91,11 @@ scene.add(sphere3);
 scene.add(sphere4);
 scene.add(sphere5);
 
-sphere1.scale.set(4, 4, 4);
-sphere2.scale.set(10, 10, 10);
-sphere3.scale.set(2, 2, 2);
-sphere4.scale.set(5, 5, 5);
-sphere4.scale.set(3, 3, 3);
+sphere1.scale.set(0.5, 0.5, 0.5); // Earth
+sphere2.scale.set(3, 3, 3);       // Sun
+sphere3.scale.set(0.35, 0.35, 0.35); // Mars
+sphere4.scale.set(1.5, 1.5, 1.5); // Jupiter
+sphere5.scale.set(1.2, 1.2, 1.2); // Saturn
 
 earthMap.wrapS = THREE.RepeatWrapping;
 earthMap.wrapT = THREE.RepeatWrapping;
